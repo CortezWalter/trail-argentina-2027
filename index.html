@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apacheta · Trail running en Argentina — Temporada 2027</title>
+<meta name="description" content="Todas las carreras de trail running de Argentina en 2027: mapa interactivo, calendario y el link a cada carrera.">
+<meta name="theme-color" content="#EEE7D9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='26.5' rx='12' ry='4.2' fill='%23191613'/%3E%3Cellipse cx='15' cy='18.6' rx='8.4' ry='3.7' fill='%23191613'/%3E%3Cellipse cx='16.5' cy='11.6' rx='5.6' ry='3.1' fill='%23191613'/%3E%3Ccircle cx='15.8' cy='5.4' r='2.5' fill='%23E4531E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#mapa">Saltar al mapa</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#inicio" aria-label="Apacheta, volver al inicio">
+    <svg class="cairn" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="26.5" rx="12" ry="4.2"/><ellipse cx="15" cy="18.6" rx="8.4" ry="3.7" transform="rotate(-6 15 18.6)"/><ellipse cx="16.5" cy="11.6" rx="5.6" ry="3.1" transform="rotate(5 16.5 11.6)"/><circle class="cairn__top" cx="15.8" cy="5.4" r="2.5"/></svg>
+    <span class="brand__name">Apacheta</span>
+  </a>
+  <nav class="topnav" aria-label="Secciones">
+    <a href="#clasicas"><span>01</span>Clásicas</a>
+    <a href="#mapa"><span>02</span>Mapa</a>
+    <a href="#calendario"><span>03</span>Calendario</a>
+    <a href="#carreras"><span>04</span>Índice</a>
+    <a href="#fuentes"><span>05</span>Fuentes</a>
+  </nav>
+  <p class="topbar__stamp mono">Relevado <time datetime="2026-12-11">11.12.2026</time></p>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <canvas class="hero__topo" id="topo" aria-hidden="true"></canvas>
+    <div class="sheet" aria-hidden="true">
+      <span class="sheet__c sheet__c--tl">21°46′S · 73°34′O</span>
+      <span class="sheet__c sheet__c--tr">21°46′S · 53°38′O</span>
+      <span class="sheet__c sheet__c--bl">55°03′S · 73°34′O</span>
+      <span class="sheet__c sheet__c--br">55°03′S · 53°38′O</span>
+    </div>
+    <div class="hero__inner wrap">
+      <div class="hero__top">
+        <p class="kicker mono">Hoja 01 — Calendario nacional de trail running</p>
+        <button type="button" class="hero__count mono" id="countdown"></button>
+      </div>
+      <h1 class="hero__title" aria-label="Trail running en Argentina, temporada 2027">
+        <span class="hero__serif" data-split>Trail running en</span>
+        <span class="hero__lockup">
+          <span class="hero__big" data-split>Argentina</span>
+          <span class="hero__yr"><b>20</b><b>27</b></span>
+        </span>
+      </h1>
+      <dl class="hero__stats" id="stats"></dl>
+    </div>
+    <figure class="profile wrap">
+      <figcaption class="profile__cap mono"><span>Perfil de la temporada</span><span>carreras que largan cada mes · tocá un mes</span></figcaption>
+      <div class="profile__chart" id="profileChart"></div>
+    </figure>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+  <!-- 01 CLÁSICAS -->
+  <section class="classics" id="clasicas">
+    <div class="wrap sec-head sec-head--row">
+      <div>
+        <p class="kicker mono"><span>01</span> Las clásicas</p>
+        <h2 class="sec-title" data-reveal-words>Las que <em>se sueñan</em> todo el año.</h2>
+        <p class="sec-lede" data-reveal>UTMB World Series, cruces de cordillera y ultras de cien millas. El número grande del dorsal es la distancia más larga de cada carrera.</p>
+      </div>
+      <div class="track-ctrl">
+        <button type="button" class="icon-btn" data-track="-1" aria-label="Ver anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="icon-btn" data-track="1" aria-label="Ver siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="bibs" id="bibs" aria-label="Carreras destacadas"></div>
+    <div class="wrap"><div class="bibs__progress"><span id="bibsBar"></span></div></div>
+  </section>
+
+  <!-- 02 MAPA -->
+  <section class="explore" id="mapa">
+    <div class="explore__grid wrap">
+      <aside class="explore__panel">
+        <p class="kicker mono"><span>02</span> Mapa</p>
+        <h2 class="sec-title" data-reveal-words>Del <em>desierto de altura</em> al fin del mundo.</h2>
+        <p class="sec-lede" data-reveal>Tocá una región para filtrar y acercarte. Cada punto es una carrera: cuanto más grande, más larga.</p>
+        <ul class="regions" id="regions"></ul>
+        <div class="season" data-reveal>
+          <div class="season__head">
+            <button type="button" class="play" id="play" aria-label="Reproducir la temporada">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            <div class="season__txt">
+              <p class="season__month" id="seasonMonth">Todo 2027</p>
+              <p class="season__meta mono" id="seasonMeta"></p>
+            </div>
+          </div>
+          <input class="range" type="range" id="seasonRange" min="0" max="365" value="365" aria-label="Día de la temporada">
+          <div class="season__ticks mono" aria-hidden="true"><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        </div>
+        <div class="legend mono" aria-label="Referencias del mapa">
+          <span><i class="lg lg--s"></i>Hasta 21K</span>
+          <span><i class="lg lg--m"></i>22–42K</span>
+          <span><i class="lg lg--l"></i>Ultra</span>
+          <span><i class="lg lg--tbc"></i>A confirmar</span>
+          <span><i class="lg lg--off"></i>Suspendida</span>
+        </div>
+      </aside>
+      <div class="explore__map">
+        <div class="map" id="map" role="region" aria-label="Mapa de carreras de trail en Argentina"></div>
+        <p class="map__tag mono" aria-hidden="true">Rep. Argentina · relieve sombreado</p>
+        <p class="map__hint mono" id="mapHint">Clic en el mapa para hacer zoom con la rueda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 CALENDARIO -->
+  <section class="cal" id="calendario">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="kicker mono"><span>03</span> Calendario</p>
+          <h2 class="sec-title" data-reveal-words>Doce meses, <em>una sola temporada</em>.</h2>
+        </div>
+        <button type="button" class="btn btn--ghost" id="icsMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M9 3v6M15 3v6"/></svg>Agendar este mes</button>
+      </div>
+      <div class="cal__strip" id="calStrip"></div>
+      <div class="cal__head">
+        <button type="button" class="icon-btn" id="calPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <h3 class="cal__month" aria-live="polite"><span id="calMonthName">Enero</span> <span class="cal__yr">2027</span></h3>
+        <p class="cal__n mono" id="calCount"></p>
+        <button type="button" class="icon-btn" id="calNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="cal__body">
+        <div class="cal__dow mono" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        <div class="cal__grid" id="calGrid"></div>
+        <ol class="cal__agenda" id="calAgenda"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ÍNDICE -->
+  <section class="idx" id="carreras">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="kicker mono"><span>04</span> Índice</p>
+          <h2 class="sec-title" data-reveal-words>Todas las carreras, <em>de punta a punta</em>.</h2>
+        </div>
+        <button type="button" class="btn btn--ghost" id="icsAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M9 3v6M15 3v6"/></svg>Agendar todas</button>
+      </div>
+      <div class="idx__scale mono" aria-hidden="true">
+        <span>Fecha</span><span>Carrera</span>
+        <span class="idx__axis"><b style="left:0">0</b><b style="left:32.4%">21</b><b style="left:45.8%">42</b><b style="left:70.7%">100</b><b style="left:100%">200 km</b></span>
+        <span>Estado</span><span></span>
+      </div>
+      <div id="idxList"></div>
+    </div>
+  </section>
+
+  <!-- 05 FUENTES -->
+  <section class="method" id="fuentes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono"><span>05</span> Fuentes y método</p>
+        <h2 class="sec-title" data-reveal-words>Cómo se armó <em>este mapa</em>.</h2>
+      </div>
+      <div class="method__grid">
+        <article class="mcol" data-reveal>
+          <h3 class="mcol__t mono">Qué entra</h3>
+          <p>Carreras de trail, montaña y ultra con edición en 2027, relevadas en calendarios nacionales y regionales y cruzadas con la web de cada organización. Quedan afuera las de calle, las backyard y las de MTB.</p>
+        </article>
+        <article class="mcol" data-reveal>
+          <h3 class="mcol__t mono">Estado de la fecha</h3>
+          <dl class="mstat">
+            <div><dt><span class="tag tag--ok">Confirmada</span><b id="mOk"></b></dt><dd>La publicó la organización o coincide en dos fuentes o más.</dd></div>
+            <div><dt><span class="tag tag--tbc">A confirmar</span><b id="mTbc"></b></dt><dd>Hay una sola fuente o las fuentes no coinciden.</dd></div>
+            <div><dt><span class="tag tag--off">Suspendida</span><b id="mOff"></b></dt><dd>La organización la pasó a otro año.</dd></div>
+          </dl>
+        </article>
+        <article class="mcol" data-reveal>
+          <h3 class="mcol__t mono">A dónde lleva cada link</h3>
+          <p><b id="mOf"></b> carreras tienen sitio oficial. El resto lleva a la plataforma de inscripción, a su ficha en un calendario o a una nota de prensa, porque no se encontró web propia.</p>
+          <p class="mnote">Las coordenadas son aproximadas a la localidad.</p>
+        </article>
+        <article class="mcol" data-reveal>
+          <h3 class="mcol__t mono">Fuentes</h3>
+          <ul class="msrc" id="mSources"></ul>
+        </article>
+      </div>
+      <p class="method__warn" data-reveal><b>Relevado el 11 de diciembre de 2026.</b> Las fechas cambian: antes de inscribirte o de viajar, confirmá en la web de cada organización.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__top">
+    <p class="foot__lede">Un mapa para elegir la próxima.<br><em>Nos vemos en la largada.</em></p>
+    <a class="btn btn--light" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+  </div>
+  <p class="foot__word" aria-hidden="true">Apacheta</p>
+  <div class="wrap foot__bot mono"><span>Trail running · Argentina · 2027</span><span>Relieve © Esri · Mapa con Leaflet</span></div>
+</footer>
+
+<!-- Filtros flotantes -->
+<div class="dock" id="dock" role="search" aria-label="Filtrar carreras">
+  <label class="dock__search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="Buscar carrera, ciudad o provincia" autocomplete="off" aria-label="Buscar carrera, ciudad o provincia">
+  </label>
+  <div class="dock__ctrls">
+    <details class="dock__pop" id="regionPop">
+      <summary>Región <span id="regionN"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></summary>
+      <div class="pop" id="regionChecks"></div>
+    </details>
+    <div class="seg" role="radiogroup" aria-label="Distancia máxima">
+      <button type="button" role="radio" data-cat="all" aria-checked="true">Todas</button>
+      <button type="button" role="radio" data-cat="corta" aria-checked="false">≤21K</button>
+      <button type="button" role="radio" data-cat="media" aria-checked="false">22–42K</button>
+      <button type="button" role="radio" data-cat="ultra" aria-checked="false">Ultra</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="onlyConf"><span></span>Confirmadas</label>
+    <span class="dock__n mono" id="dockN" aria-live="polite"></span>
+    <button type="button" class="dock__clear" id="clear" hidden>Limpiar</button>
+  </div>
+</div>
+
+<!-- Ficha de carrera -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="dwName">
+    <button type="button" class="drawer__x" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="dwBody"></div>
+  </aside>
+</div>
+
+<div class="alti" aria-hidden="true"><span class="alti__bar"><i id="altiFill"></i></span><span class="alti__v" id="altiV">0 m</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="fatal">Esta página necesita JavaScript para mostrar el mapa y el calendario.</p></noscript>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
