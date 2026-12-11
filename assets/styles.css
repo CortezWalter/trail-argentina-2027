@@ -666,9 +666,10 @@ body.drawer-open .dock { transform: translate(-50%, 150%); }
   position: absolute; top: 0; right: 0; bottom: 0; width: min(490px, 100%);
   background: var(--paper); overflow-y: auto; overscroll-behavior: contain;
   box-shadow: -30px 0 70px -24px rgba(0, 0, 0, .5);
-  transform: translateX(104%); transition: transform .6s var(--ease);
+  transform: translateX(104%); visibility: hidden;
+  transition: transform .6s var(--ease), visibility 0s linear .6s;
 }
-.drawer.is-open .drawer__panel { transform: none; }
+.drawer.is-open .drawer__panel { transform: none; visibility: visible; transition: transform .6s var(--ease); }
 .drawer__x {
   position: absolute; top: 16px; right: 16px; z-index: 2; width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center; background: rgba(21, 19, 16, .22); color: #fff;
